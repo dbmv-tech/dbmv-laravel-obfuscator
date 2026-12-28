@@ -1,10 +1,9 @@
 {
-    "name": "meanify-co/laravel-obfuscator",
+    "name": "dbmv-tech/dbmv-laravel-obfuscator",
     "description": "A PHP library to obfuscate IDs in Laravel",
     "authors": [
         {
-            "name": "Daniel Barcelos",
-            "email": "daniel@meanify.co"
+            "name": "Daniel Barcelos"
         }
     ],
     "keywords": [
@@ -27,14 +26,14 @@
     },
     "autoload": {
         "psr-4": {
-            "Meanify\\LaravelObfuscator\\": "src/",
-            "Meanify\\LaravelObfuscator\\Tests\\": "tests/"
+            "DBMV\\LaravelObfuscator\\": "src/",
+            "DBMV\\LaravelObfuscator\\Tests\\": "tests/"
         }
     },
     "extra": {
         "laravel": {
             "providers": [
-                "Meanify\\LaravelObfuscator\\Providers\\MeanifyLaravelObfuscatorServiceProvider"
+                "DBMV\\LaravelObfuscator\\Providers\\DbmvLaravelObfuscatorServiceProvider"
             ]
         }
     },

@@ -1,10 +1,3 @@
-
-<p align="center">
-  <a href="https://www.meanify.co?from=github&lib=laravel-obfuscator">
-    <img src="https://meanify.co/assets/core/img/logo/png/meanify_color_dark_horizontal_02.png" width="200" alt="Meanify Logo" />
-  </a>
-</p>
-
 # Laravel Obfuscator
 
 A secure and reversible numeric ID obfuscation package for Laravel. Ideal for hiding real primary keys in URLs and APIs while keeping the format clean, consistent, and safe.
@@ -36,14 +29,14 @@ A secure and reversible numeric ID obfuscation package for Laravel. Ideal for hi
 ## ⚙️ Installation
 
 ```bash
-composer require meanify/laravel-obfuscator:dev-master
-php artisan vendor:publish --tag=meanify-configs
+composer require dbmv/laravel-obfuscator:dev-master
+php artisan vendor:publish --tag=dbmv-configs
 ```
 
 If using DB logging for failures:
 
 ```bash
-php artisan vendor:publish --tag=meanify-migrations
+php artisan vendor:publish --tag=dbmv-migrations
 php artisan migrate
 ```
 
@@ -51,7 +44,7 @@ php artisan migrate
 
 ## 🧪 Configuration
 
-`config/meanify-laravel-obfuscator.php`:
+`config/dbmv-laravel-obfuscator.php`:
 
 ```php
 return [
@@ -69,7 +62,7 @@ return [
 Internally uses `\Hashids\Hashids` with a salt based on your config + model name:
 
 ```php
-$salt = config('meanify-laravel-obfuscator.secret') . '|' . $model;
+$salt = config('dbmv-laravel-obfuscator.secret') . '|' . $model;
 ```
 
 This ensures uniqueness per model and environment.
@@ -79,7 +72,7 @@ This ensures uniqueness per model and environment.
 ## 🧑‍💻 Usage
 
 ```php
-use Meanify\LaravelObfuscator\Support\IdObfuscator;
+use DBMV\LaravelObfuscator\Support\IdObfuscator;
 
 IdObfuscator::encode(123, App\Models\User::class); // e.g. '408248843449'
 
@@ -93,7 +86,7 @@ IdObfuscator::decode('408248843449', App\Models\User::class); // 123
 Create a trait like:
 
 ```php
-use Meanify\LaravelObfuscator\Support\IdObfuscator;
+use DBMV\LaravelObfuscator\Support\IdObfuscator;
 
 public function getObfuscatedIdAttribute(): string
 {
@@ -108,8 +101,8 @@ Optionally override `attributesToArray()` to replace `id` with `obfuscated_id` i
 ## 🧰 Artisan Command
 
 ```bash
-php artisan meanify:obfuscator --encode --id=1,2,3 --model=App\Models\User
-php artisan meanify:obfuscator --decode --id=408248843449 --model=App\Models\User
+php artisan dbmv:obfuscator --encode --id=1,2,3 --model=App\Models\User
+php artisan dbmv:obfuscator --decode --id=408248843449 --model=App\Models\User
 ```
 
 ---

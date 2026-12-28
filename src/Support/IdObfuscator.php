@@ -1,6 +1,6 @@
 <?php
 
-namespace Meanify\LaravelObfuscator\Support;
+namespace DBMV\LaravelObfuscator\Support;
 
 class IdObfuscator
 {
@@ -9,7 +9,7 @@ class IdObfuscator
     public static function encode(int $id, string $class_to_salt): string
     {
         $salt     = self::buildSalt($class_to_salt);
-        $length   = config('meanify-laravel-obfuscator.length', 12);
+        $length   = config('dbmv-laravel-obfuscator.length', 12);
         $alphabet = self::getAlphabet();
 
         $hashids = new \Hashids\Hashids($salt, $length, $alphabet);
@@ -20,7 +20,7 @@ class IdObfuscator
     public static function decode(string $obfuscated, string $class_to_salt, bool $throwOnFailure = false): ?int
     {
         $salt     = self::buildSalt($class_to_salt);
-        $length   = config('meanify-laravel-obfuscator.length', 12);
+        $length   = config('dbmv-laravel-obfuscator.length', 12);
         $alphabet = self::getAlphabet();
 
         $hashids = new \Hashids\Hashids($salt, $length, $alphabet);
@@ -34,12 +34,12 @@ class IdObfuscator
 
     protected static function buildSalt(string $model): string
     {
-        return md5(config('meanify-laravel-obfuscator.secret') . '|' . $model);
+        return md5(config('dbmv-laravel-obfuscator.secret') . '|' . $model);
     }
 
     protected static function getAlphabet(): string
     {
-        return config('meanify-laravel-obfuscator.alphabet', self::$default_alphabet);
+        return config('dbmv-laravel-obfuscator.alphabet', self::$default_alphabet);
     }
 
 }

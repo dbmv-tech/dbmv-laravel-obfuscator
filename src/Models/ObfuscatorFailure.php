@@ -1,6 +1,6 @@
 <?php
 
-namespace Meanify\LaravelObfuscator\Models;
+namespace DBMV\LaravelObfuscator\Models;
 
 use Illuminate\Database\Eloquent\Model;
 class ObfuscatorFailure extends Model

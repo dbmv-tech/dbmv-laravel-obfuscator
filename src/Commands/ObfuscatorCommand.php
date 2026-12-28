@@ -1,18 +1,18 @@
 <?php
-namespace Meanify\LaravelObfuscator\Commands;
+namespace DBMV\LaravelObfuscator\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Str;
-use Meanify\LaravelObfuscator\Support\IdObfuscator;
+use DBMV\LaravelObfuscator\Support\IdObfuscator;
 use function Laravel\Prompts\form;
 use function Laravel\Prompts\select;
 use function Laravel\Prompts\spin;
 
 class ObfuscatorCommand extends Command
 {
-    protected $signature = 'meanify:obfuscator 
+    protected $signature = 'dbmv:obfuscator 
                             {--id= : Original ID to encode or obfuscated ID to decode}
                             {--model= : Model from ID value}
                             {--list : Show last 20 failures by default}
@@ -66,7 +66,7 @@ class ObfuscatorCommand extends Command
         }
         else
         {
-            $table = Config::get('meanify-laravel-obfuscator.table', 'obfuscator_failures');
+            $table = Config::get('dbmv-laravel-obfuscator.table', 'obfuscator_failures');
 
             if (!DB::getSchemaBuilder()->hasTable($table))
             {

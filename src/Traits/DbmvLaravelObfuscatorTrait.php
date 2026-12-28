@@ -1,10 +1,10 @@
 <?php
 
-namespace Meanify\LaravelObfuscator\Traits;
+namespace DBMV\LaravelObfuscator\Traits;
 
-use Meanify\LaravelObfuscator\Support\IdObfuscator;
+use DBMV\LaravelObfuscator\Support\IdObfuscator;
 
-trait MeanifyLaravelObfuscatorTrait
+trait DbmvLaravelObfuscatorTrait
 {
     protected bool $ignore_obfuscated_id_replacement = false;
 
